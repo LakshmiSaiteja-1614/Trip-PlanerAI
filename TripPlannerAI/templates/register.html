@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | TripPlanner AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <header class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            ✈ TripPlanner <span>AI</span>
+        </a>
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+
+    </header>
+
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">🌍</div>
+
+            <h1>Create Account</h1>
+
+            <p class="auth-subtitle">
+                Join TripPlanner AI and start planning your adventures.
+            </p>
+
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <form method="POST" action="{{ url_for('register') }}">
+
+                <div class="form-group">
+
+                    <label for="username">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        maxlength="50"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Create Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <small style="color: #777;">
+                        Password must contain at least 8 characters.
+                    </small>
+
+                </div>
+
+
+                <button type="submit" class="auth-button">
+                    Create My Account
+                </button>
+
+            </form>
+
+
+            <p class="auth-switch">
+                Already have an account?
+
+                <a href="{{ url_for('login') }}">
+                    Login Here
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <footer class="auth-footer">
+        © 2026 TripPlanner AI. All rights reserved.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | TripPlanner AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('home') }}" class="logo">TripPlanner <span>AI</span></a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('history') }}">My Trips</a>
+            <a href="{{ url_for('profile') }}" class="active">Profile</a>
+
+            <form method="POST" action="{{ url_for('logout') }}" class="nav-logout-form">
+                <button type="submit" class="nav-logout-button">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<header class="profile-hero">
+    <span class="section-tag">ACCOUNT SETTINGS</span>
+    <h1>My Profile</h1>
+    <p>View your personal account information.</p>
+</header>
+
+<main class="profile-section">
+    <div class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">
+                {{ current_user.username[0]|upper }}
+            </div>
+
+            <h2>{{ current_user.username }}</h2>
+            <p class="profile-subtitle">TripPlanner AI Member</p>
+
+            <div class="profile-information">
+
+                <div class="profile-info-row">
+                    <span>👤 Username</span>
+                    <strong>{{ current_user.username }}</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>📧 Email Address</span>
+                    <strong>{{ current_user.email }}</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>📅 Account Created</span>
+                    <strong>{{ current_user.created_at }}</strong>
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+                <a href="{{ url_for('change_password') }}" class="profile-password-button">
+                    Change Password
+                </a>
+
+                <a href="{{ url_for('dashboard') }}" class="profile-dashboard-button">
+                    Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <h3>TripPlanner AI</h3>
+        <p>Your smart companion for planning memorable journeys.</p>
+        <p class="copyright">© 2026 TripPlanner AI. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

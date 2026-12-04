@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | TripPlanner AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        ✈ TripPlanner <span>AI</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('history') }}">My Trips</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+
+            <form action="{{ url_for('logout') }}"
+                  method="POST"
+                  class="logout-form">
+                <button type="submit" class="nav-button">Logout</button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="register-button">
+                Get Started
+            </a>
+        {% endif %}
+    </nav>
+
+</header>
+
+
+<!-- ABOUT HERO -->
+
+<section class="about-hero">
+
+    <div>
+        <span>ABOUT OUR PROJECT</span>
+
+        <h1>Making Travel Planning Smarter</h1>
+
+        <p>
+            TripPlanner AI is an intelligent travel planning platform
+            designed to make organizing trips easier, faster and more
+            personalized using Artificial Intelligence.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="about-section">
+
+    <div class="about-content">
+
+        <div class="about-text">
+
+            <span class="about-label">WHO WE ARE</span>
+
+            <h2>Discover the World with TripPlanner AI</h2>
+
+            <p>
+                TripPlanner AI is a web-based travel planning application
+                that uses Google's Gemini AI to generate personalized
+                travel itineraries.
+            </p>
+
+            <p>
+                Users can enter their preferred destination, travel
+                budget, trip duration, interests and travel style.
+                The application then generates a day-wise travel plan
+                based on these preferences.
+            </p>
+
+            <p>
+                Our goal is to simplify travel planning by bringing
+                personalized itinerary generation and trip management
+                together in one convenient platform.
+            </p>
+
+        </div>
+
+        <div class="about-visual">
+            <div class="about-visual-icon">🌍</div>
+            <h3>Explore More</h3>
+            <p>Plan Better. Travel Smarter.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISSION -->
+
+<section class="mission-section">
+
+    <div class="section-heading">
+
+        <span>OUR MISSION</span>
+
+        <h2>Travel Planning for Everyone</h2>
+
+        <p>
+            We aim to make personalized travel planning accessible
+            through a simple and intelligent digital experience.
+        </p>
+
+    </div>
+
+    <div class="mission-grid">
+
+        <div class="mission-card">
+            <div>🎯</div>
+            <h3>Our Goal</h3>
+            <p>
+                Help users organize trips according to their
+                individual preferences and budgets.
+            </p>
+        </div>
+
+        <div class="mission-card">
+            <div>💡</div>
+            <h3>Our Approach</h3>
+            <p>
+                Combine web technologies, artificial intelligence
+                and database management.
+            </p>
+        </div>
+
+        <div class="mission-card">
+            <div>✈️</div>
+            <h3>Our Vision</h3>
+            <p>
+                Create a convenient platform that makes travel
+                preparation simpler and more enjoyable.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGIES -->
+
+<section class="technology-section">
+
+    <div class="section-heading">
+
+        <span>OUR TECHNOLOGY</span>
+
+        <h2>Technologies Behind TripPlanner AI</h2>
+
+        <p>
+            Our application combines modern web development
+            technologies with AI-powered itinerary generation.
+        </p>
+
+    </div>
+
+    <div class="technology-grid">
+
+        <div class="technology-card">
+            <h3>🌐 HTML5</h3>
+            <p>Creates the structure of the website.</p>
+        </div>
+
+        <div class="technology-card">
+            <h3>🎨 CSS3</h3>
+            <p>Provides styling, layouts and responsive design.</p>
+        </div>
+
+        <div class="technology-card">
+            <h3>⚡ JavaScript</h3>
+            <p>Handles interactive features and API requests.</p>
+        </div>
+
+        <div class="technology-card">
+            <h3>🐍 Python Flask</h3>
+            <p>Manages backend operations and application routes.</p>
+        </div>
+
+        <div class="technology-card">
+            <h3>🤖 Google Gemini AI</h3>
+            <p>Generates personalized travel itineraries.</p>
+        </div>
+
+        <div class="technology-card">
+            <h3>🗄 SQLite</h3>
+            <p>Stores user accounts and saved travel plans.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="about-cta">
+
+    <h2>Ready to Plan Your Next Journey?</h2>
+
+    <p>
+        Start exploring destinations and create your personalized
+        travel itinerary today.
+    </p>
+
+    <a href="{{ url_for('home') }}" class="primary-button">
+        Explore TripPlanner AI ✈
+    </a>
+
+</section>
+
+
+<footer class="site-footer">
+
+    <h2>TripPlanner AI ✈</h2>
+
+    <p>Your smart companion for unforgettable journeys.</p>
+
+    <div class="footer-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 TripPlanner AI. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

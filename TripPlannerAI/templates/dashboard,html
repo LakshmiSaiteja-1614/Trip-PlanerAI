@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TripPlanner AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('home') }}" class="logo">TripPlanner <span>AI</span></a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+            <a href="{{ url_for('history') }}">My Trips</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+
+            <form method="POST" action="{{ url_for('logout') }}" class="nav-logout-form">
+                <button type="submit" class="nav-logout-button">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<header class="dashboard-hero">
+    <div class="dashboard-hero-content">
+        <span class="section-tag">YOUR PERSONAL TRAVEL SPACE</span>
+        <h1>Welcome, {{ current_user.username }}! 👋</h1>
+        <p>Manage your travel plans and discover your next adventure.</p>
+
+        <a href="{{ url_for('home') }}" class="dashboard-plan-button">
+            + Plan a New Trip
+        </a>
+    </div>
+</header>
+
+<main class="dashboard-section">
+    <div class="dashboard-container">
+
+        <div class="dashboard-heading">
+            <div>
+                <h2>Your Travel Overview</h2>
+                <p>Here is a summary of your travel activities.</p>
+            </div>
+        </div>
+
+        <div class="dashboard-stats">
+
+            <div class="dashboard-stat-card">
+                <div class="dashboard-stat-icon">✈️</div>
+                <p>Total Trips</p>
+                <h3>{{ stats.total_trips }}</h3>
+                <span>Trips generated</span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="dashboard-stat-icon">🌍</div>
+                <p>Destinations</p>
+                <h3>{{ stats.total_destinations }}</h3>
+                <span>Unique destinations</span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="dashboard-stat-icon">🧳</div>
+                <p>Travel Planner</p>
+                <h3>AI</h3>
+                <span>Your planning assistant</span>
+            </div>
+
+        </div>
+
+        <section class="dashboard-recent">
+
+            <div class="dashboard-section-heading">
+                <div>
+                    <h2>Recent Trips</h2>
+                    <p>Your latest generated travel plans.</p>
+                </div>
+
+                <a href="{{ url_for('history') }}" class="dashboard-view-all">
+                    View All →
+                </a>
+            </div>
+
+            {% if stats.recent_trips %}
+
+                <div class="dashboard-trip-list">
+
+                    {% for trip in stats.recent_trips %}
+
+                        <div class="dashboard-trip-card">
+
+                            <div class="dashboard-trip-icon">📍</div>
+
+                            <div class="dashboard-trip-info">
+                                <h3>{{ trip.destination }}</h3>
+                                <p>{{ trip.duration }} days · {{ trip.travel_style|title }} travel</p>
+                                <span>Budget: ₹{{ "%.2f"|format(trip.budget|float) }}</span>
+                            </div>
+
+                            <a href="{{ url_for('view_trip', trip_id=trip.id) }}"
+                               class="dashboard-trip-link">
+                                View Trip
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="dashboard-empty">
+                    <div>🌴</div>
+                    <h3>No Trips Created Yet</h3>
+                    <p>Your travel journey starts here. Generate your first itinerary!</p>
+
+                    <a href="{{ url_for('home') }}" class="dashboard-plan-button">
+                        Create My First Trip
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <section class="dashboard-quick-links">
+            <h2>Quick Actions</h2>
+
+            <div class="dashboard-quick-grid">
+
+                <a href="{{ url_for('home') }}" class="dashboard-quick-card">
+                    <span>🗺️</span>
+                    <h3>Plan a Trip</h3>
+                    <p>Generate a personalized travel itinerary.</p>
+                </a>
+
+                <a href="{{ url_for('history') }}" class="dashboard-quick-card">
+                    <span>📚</span>
+                    <h3>Trip History</h3>
+                    <p>View all your saved travel plans.</p>
+                </a>
+
+                <a href="{{ url_for('profile') }}" class="dashboard-quick-card">
+                    <span>👤</span>
+                    <h3>My Profile</h3>
+                    <p>View your account information.</p>
+                </a>
+
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <h3>TripPlanner AI</h3>
+        <p>Your smart companion for planning memorable journeys.</p>
+        <p class="copyright">© 2026 TripPlanner AI. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

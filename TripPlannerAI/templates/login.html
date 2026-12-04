@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | TripPlanner AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <header class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            ✈ TripPlanner <span>AI</span>
+        </a>
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+
+    </header>
+
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">✈️</div>
+
+            <h1>Welcome Back!</h1>
+
+            <p class="auth-subtitle">
+                Log in to continue planning your next adventure.
+            </p>
+
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="auth-button">
+                    Login to Your Account
+                </button>
+
+            </form>
+
+
+            <p class="auth-switch">
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Create an Account
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <footer class="auth-footer">
+        © 2026 TripPlanner AI. All rights reserved.
+    </footer>
+
+</body>
+</html>

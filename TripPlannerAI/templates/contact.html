@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | TripPlanner AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        ✈ TripPlanner <span>AI</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('history') }}">My Trips</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+
+            <form action="{{ url_for('logout') }}"
+                  method="POST"
+                  class="logout-form">
+                <button type="submit" class="nav-button">Logout</button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="register-button">
+                Get Started
+            </a>
+        {% endif %}
+    </nav>
+
+</header>
+
+
+<!-- CONTACT HERO -->
+
+<section class="contact-hero">
+
+    <span>WE'RE HERE TO HELP</span>
+
+    <h1>Get in Touch With Us</h1>
+
+    <p>
+        Have questions, suggestions or feedback?
+        We'd love to hear from you.
+    </p>
+
+</section>
+
+
+<!-- CONTACT CONTENT -->
+
+<section class="contact-section">
+
+    <div class="contact-info">
+
+        <span class="contact-label">CONTACT INFORMATION</span>
+
+        <h2>Let's Talk About Your Next Journey</h2>
+
+        <p>
+            Contact us if you need assistance with TripPlanner AI
+            or want to share your suggestions.
+        </p>
+
+        <div class="contact-detail">
+            <div class="contact-icon">📧</div>
+            <div>
+                <h3>Email</h3>
+                <p>support@tripplannerai.example</p>
+            </div>
+        </div>
+
+        <div class="contact-detail">
+            <div class="contact-icon">🌍</div>
+            <div>
+                <h3>Platform</h3>
+                <p>TripPlanner AI Web Application</p>
+            </div>
+        </div>
+
+        <div class="contact-detail">
+            <div class="contact-icon">⏰</div>
+            <div>
+                <h3>Availability</h3>
+                <p>Submit your feedback anytime</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- CONTACT FORM -->
+
+    <div class="contact-form-card">
+
+        <h2>Send Us a Message</h2>
+
+        <p>Fill in the details below.</p>
+
+        <form id="contactForm">
+
+            <div class="form-group">
+
+                <label for="contactName">Your Name</label>
+
+                <input
+                    type="text"
+                    id="contactName"
+                    placeholder="Enter your name"
+                    maxlength="80"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="contactEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="contactEmail"
+                    placeholder="Enter your email"
+                    maxlength="254"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="contactSubject">Subject</label>
+
+                <input
+                    type="text"
+                    id="contactSubject"
+                    placeholder="Enter message subject"
+                    maxlength="120"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="contactMessage">Your Message</label>
+
+                <textarea
+                    id="contactMessage"
+                    placeholder="Write your message here..."
+                    rows="5"
+                    maxlength="2000"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <button type="submit" class="auth-button">
+                Send Message ✉
+            </button>
+
+        </form>
+
+        <div id="contactFeedback" aria-live="polite"></div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <h2>TripPlanner AI ✈</h2>
+
+    <p>Your smart companion for unforgettable journeys.</p>
+
+    <div class="footer-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 TripPlanner AI. All rights reserved.
+    </p>
+
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("contactForm");
+    const feedback = document.getElementById("contactFeedback");
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const subject = document.getElementById("contactSubject").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+
+        if (!name || !email || !subject || !message) {
+            feedback.textContent = "Please complete all fields.";
+            feedback.className = "contact-feedback error";
+            return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            feedback.textContent = "Please enter a valid email address.";
+            feedback.className = "contact-feedback error";
+            return;
+        }
+
+        feedback.textContent =
+            "Thank you! The contact form design is working, but message submission has not been connected to a backend yet.";
+
+        feedback.className = "contact-feedback success";
+
+        form.reset();
+
+    });
+
+});
+</script>
+
+</body>
+</html>

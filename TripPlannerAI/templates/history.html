@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Trips | TripPlanner AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('home') }}" class="logo">TripPlanner <span>AI</span></a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('history') }}" class="active">My Trips</a>
+
+                <form method="POST" action="{{ url_for('logout') }}" class="nav-logout-form">
+                    <button type="submit" class="nav-logout-button">Logout</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="nav-button">Get Started</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<header class="history-hero">
+    <div class="history-hero-content">
+        <span class="section-tag">YOUR TRAVEL JOURNEY</span>
+        <h1>My Trip History</h1>
+        <p>Explore the travel plans you have created with TripPlanner AI.</p>
+    </div>
+</header>
+
+<main class="history-section">
+    <div class="history-container">
+
+        <div class="history-heading">
+            <div>
+                <h2>Your Saved Trips</h2>
+                <p>All your generated travel itineraries in one place.</p>
+            </div>
+
+            <a href="{{ url_for('home') }}" class="history-create-button">
+                + Plan New Trip
+            </a>
+        </div>
+
+        {% if trips %}
+            <div class="history-grid">
+
+                {% for trip in trips %}
+                    <article class="history-card">
+
+                        <div class="history-card-top">
+                            <div class="history-icon">✈️</div>
+                            <span class="history-status">Saved Trip</span>
+                        </div>
+
+                        <h3>{{ trip.destination }}</h3>
+
+                        <p class="history-date">
+                            Created: {{ trip.created_at }}
+                        </p>
+
+                        <div class="history-details">
+                            <div>
+                                <span>💰 Budget</span>
+                                <strong>₹{{ "%.2f"|format(trip.budget|float) }}</strong>
+                            </div>
+
+                            <div>
+                                <span>📅 Duration</span>
+                                <strong>{{ trip.duration }} Days</strong>
+                            </div>
+
+                            <div>
+                                <span>🧭 Travel Style</span>
+                                <strong>{{ trip.travel_style|title }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="history-interests">
+                            <strong>Interests:</strong>
+                            <p>
+                                {% if trip.interests %}
+                                    {{ trip.interests|join(', ') }}
+                                {% else %}
+                                    Not specified
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="history-actions">
+                            <a href="{{ url_for('view_trip', trip_id=trip.id) }}"
+                               class="history-view-button">
+                                View Itinerary
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('remove_trip', trip_id=trip.id) }}"
+                                  onsubmit="return confirm('Are you sure you want to delete this trip?');">
+
+                                <button type="submit" class="history-delete-button">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+
+                    </article>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <div class="history-empty">
+                <div class="empty-icon">🌍</div>
+                <h3>No Trips Yet!</h3>
+                <p>You haven't generated any travel plans. Start planning your first adventure.</p>
+                <a href="{{ url_for('home') }}" class="history-create-button">
+                    Create Your First Trip
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <h3>TripPlanner AI</h3>
+        <p>Your smart companion for planning memorable journeys.</p>
+        <p class="copyright">© 2026 TripPlanner AI. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
